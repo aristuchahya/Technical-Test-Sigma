@@ -1,0 +1,677 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {"type": "grafana", "uid": "-- Grafana --"},
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "EPC Project — Weekly Progress & S-Curve Monitoring Dashboard",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 0},
+      "id": 100,
+      "panels": [],
+      "title": "Global Filters",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+      "fieldConfig": {"defaults": {}},
+      "gridPos": {"h": 2, "w": 24, "x": 0, "y": 1},
+      "id": 101,
+      "options": {"content": "# 📊 Weekly Progress & S-Curve Monitoring Dashboard\n**EPC Project** | Schedule Performance Index (SPI) | Variance Analysis | Traffic Light Indicators", "mode": "markdown"},
+      "type": "text"
+    },
+
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 3},
+      "id": 200,
+      "panels": [],
+      "title": "1. Overall Progress Table",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "center",
+            "cellOptions": {"type": "auto"},
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]}
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "No"},
+            "properties": [{"id": "custom.width", "value": 60}]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Description"},
+            "properties": [{"id": "custom.width", "value": 140}]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Weight Factor"},
+            "properties": [{"id": "custom.width", "value": 80}]
+          },
+          {
+            "matcher": {"id": "byRegexp", "options": "Previous.*"},
+            "properties": [
+              {"id": "custom.width", "value": 90},
+              {"id": "decimals", "value": 4}
+            ]
+          },
+          {
+            "matcher": {"id": "byRegexp", "options": "This Week.*"},
+            "properties": [
+              {"id": "custom.width", "value": 90},
+              {"id": "decimals", "value": 4}
+            ]
+          },
+          {
+            "matcher": {"id": "byRegexp", "options": "Cumulative.*"},
+            "properties": [
+              {"id": "custom.width", "value": 95},
+              {"id": "decimals", "value": 4}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Status"},
+            "properties": [
+              {"id": "custom.width", "value": 80},
+              {"id": "custom.cellOptions", "value": {"mode": "gradient", "type": "color-background"}},
+              {"id": "mappings", "value": [
+                {"type": "value", "options": {"Ahead": {"color": "green", "index": 0}}},
+                {"type": "value", "options": {"On Track": {"color": "yellow", "index": 1}}},
+                {"type": "value", "options": {"Delay": {"color": "red", "index": 2}}}
+              ]}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "SPI"},
+            "properties": [
+              {"id": "custom.width", "value": 70},
+              {"id": "decimals", "value": 2},
+              {"id": "custom.cellOptions", "value": {"mode": "gradient", "type": "color-background"}},
+              {"id": "color", "value": {"mode": "thresholds"}},
+              {"id": "thresholds", "value": {"mode": "absolute", "steps": [
+                {"color": "red", "value": null},
+                {"color": "yellow", "value": 0.99},
+                {"color": "green", "value": 1.01}
+              ]}}
+            ]
+          },
+          {
+            "matcher": {"id": "byRegexp", "options": ".*Variance$"},
+            "properties": [
+              {"id": "unit", "value": "percentunit"},
+              {"id": "decimals", "value": 4}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Previous Variance"},
+            "properties": [
+              {"id": "custom.cellOptions", "value": {"mode": "gradient", "type": "color-background"}},
+              {"id": "color", "value": {"mode": "thresholds"}},
+              {"id": "thresholds", "value": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 0}]}}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "This Week Variance"},
+            "properties": [
+              {"id": "custom.cellOptions", "value": {"mode": "gradient", "type": "color-background"}},
+              {"id": "color", "value": {"mode": "thresholds"}},
+              {"id": "thresholds", "value": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 0}]}}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Cumulative Variance"},
+            "properties": [
+              {"id": "custom.cellOptions", "value": {"mode": "gradient", "type": "color-background"}},
+              {"id": "color", "value": {"mode": "thresholds"}},
+              {"id": "thresholds", "value": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 0}]}}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "🚦Prev"},
+            "properties": [
+              {"id": "custom.width", "value": 55}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "🚦Week"},
+            "properties": [
+              {"id": "custom.width", "value": 55}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "🚦Cum"},
+            "properties": [
+              {"id": "custom.width", "value": 55}
+            ]
+          }
+        ]
+      },
+      "gridPos": {"h": 10, "w": 24, "x": 0, "y": 4},
+      "id": 201,
+      "options": {"cellHeight": "sm", "footer": {"countRows": false, "show": true, "enablePagination": false}, "showHeader": true, "sortBy": [{"desc": false, "displayName": "No"}]},
+      "pluginVersion": "11.6.0",
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "table",
+          "rawSql": "SELECT\n  \"No\",\n  \"Description\",\n  \"Weight Factor\",\n  \"Previous Plan\",\n  \"Previous Recovery\",\n  \"Previous Actual\",\n  \"Previous Variance\",\n  \"This Week Plan\",\n  \"This Week Recovery\",\n  \"This Week Actual\",\n  \"This Week Variance\",\n  \"Cumulative Plan\",\n  \"Cumulative Recovery\",\n  \"Cumulative Actual\",\n  \"Cumulative Variance\",\n  \"SPI\",\n  \"Status\",\n  \"Prev Variance Light\" AS \"🚦Prev\",\n  \"This Week Variance Light\" AS \"🚦Week\",\n  \"Cum Variance Light\" AS \"🚦Cum\"\nFROM epc_dw.vw_progress_table\nWHERE project_id = $project_id\n  AND report_week = $week\n  AND report_year = $year\nORDER BY \"No\"",
+          "refId": "A"
+        }
+      ],
+      "title": "Overall Progress — Week $week / $year",
+      "type": "table"
+    },
+
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 14},
+      "id": 300,
+      "panels": [],
+      "title": "2. KPI — This Week Progress & Cumulative Progress",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [],
+          "noValue": "--",
+          "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]},
+          "unit": "percentunit"
+        }
+      },
+      "gridPos": {"h": 3, "w": 8, "x": 0, "y": 15},
+      "id": 301,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.6.0",
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "table",
+          "rawSql": "SELECT 'Weekly Actual' AS metric, ROUND(SUM(actual), 6) FROM epc_dw.fact_progress fp JOIN epc_dw.dim_discipline dd ON fp.discipline_id = dd.discipline_id JOIN epc_dw.dim_calendar c ON fp.date_id = c.date_id WHERE fp.project_id = $project_id AND c.week = $week AND c.year = $year AND dd.discipline_code = 'OVER'",
+          "refId": "A"
+        }
+      ],
+      "title": "Weekly Actual Progress",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [],
+          "noValue": "--",
+          "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]},
+          "unit": "percentunit"
+        }
+      },
+      "gridPos": {"h": 3, "w": 8, "x": 8, "y": 15},
+      "id": 302,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.6.0",
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "table",
+          "rawSql": "SELECT 'Weekly Plan' AS metric, ROUND(SUM(plan), 6) FROM epc_dw.fact_progress fp JOIN epc_dw.dim_discipline dd ON fp.discipline_id = dd.discipline_id JOIN epc_dw.dim_calendar c ON fp.date_id = c.date_id WHERE fp.project_id = $project_id AND c.week = $week AND c.year = $year AND dd.discipline_code = 'OVER'",
+          "refId": "A"
+        }
+      ],
+      "title": "Weekly Planned Progress",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [],
+          "noValue": "--",
+          "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 0}]},
+          "unit": "percentunit"
+        }
+      },
+      "gridPos": {"h": 3, "w": 8, "x": 16, "y": 15},
+      "id": 303,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.6.0",
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "table",
+          "rawSql": "SELECT 'Weekly Variance' AS metric, ROUND(SUM(variance), 6) FROM epc_dw.fact_progress fp JOIN epc_dw.dim_discipline dd ON fp.discipline_id = dd.discipline_id JOIN epc_dw.dim_calendar c ON fp.date_id = c.date_id WHERE fp.project_id = $project_id AND c.week = $week AND c.year = $year AND dd.discipline_code = 'OVER'",
+          "refId": "A"
+        }
+      ],
+      "title": "Variance (Actual vs Plan)",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [],
+          "noValue": "--",
+          "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]},
+          "unit": "percentunit"
+        }
+      },
+      "gridPos": {"h": 3, "w": 8, "x": 0, "y": 18},
+      "id": 304,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.6.0",
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "table",
+          "rawSql": "SELECT 'Cum Actual' AS metric, ROUND(SUM(cumulative_actual), 6) FROM epc_dw.fact_progress fp JOIN epc_dw.dim_discipline dd ON fp.discipline_id = dd.discipline_id JOIN epc_dw.dim_calendar c ON fp.date_id = c.date_id WHERE fp.project_id = $project_id AND c.week = $week AND c.year = $year AND dd.discipline_code = 'OVER'",
+          "refId": "A"
+        }
+      ],
+      "title": "Actual Progress to Date (Cumulative)",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [],
+          "noValue": "--",
+          "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]},
+          "unit": "percentunit"
+        }
+      },
+      "gridPos": {"h": 3, "w": 8, "x": 8, "y": 18},
+      "id": 305,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.6.0",
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "table",
+          "rawSql": "SELECT 'Cum Plan' AS metric, ROUND(SUM(cumulative_plan), 6) FROM epc_dw.fact_progress fp JOIN epc_dw.dim_discipline dd ON fp.discipline_id = dd.discipline_id JOIN epc_dw.dim_calendar c ON fp.date_id = c.date_id WHERE fp.project_id = $project_id AND c.week = $week AND c.year = $year AND dd.discipline_code = 'OVER'",
+          "refId": "A"
+        }
+      ],
+      "title": "Planned Progress to Date (Cumulative)",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [],
+          "noValue": "--",
+          "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 0}]},
+          "unit": "percentunit"
+        }
+      },
+      "gridPos": {"h": 3, "w": 8, "x": 16, "y": 18},
+      "id": 306,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.6.0",
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "table",
+          "rawSql": "SELECT 'Cum Variance' AS metric, ROUND(SUM(cumulative_variance), 6) FROM epc_dw.fact_progress fp JOIN epc_dw.dim_discipline dd ON fp.discipline_id = dd.discipline_id JOIN epc_dw.dim_calendar c ON fp.date_id = c.date_id WHERE fp.project_id = $project_id AND c.week = $week AND c.year = $year AND dd.discipline_code = 'OVER'",
+          "refId": "A"
+        }
+      ],
+      "title": "Variance",
+      "type": "stat"
+    },
+
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 21},
+      "id": 400,
+      "panels": [],
+      "title": "3. S-Curve",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [],
+          "noValue": "--",
+          "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "yellow", "value": 0.99}, {"color": "green", "value": 1.01}]}
+        }
+      },
+      "gridPos": {"h": 3, "w": 4, "x": 0, "y": 22},
+      "id": 410,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "value_and_name",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.6.0",
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "table",
+          "rawSql": "SELECT 'SPI' AS metric, ROUND(AVG(spi), 4) FROM epc_dw.fact_progress fp JOIN epc_dw.dim_calendar c ON fp.date_id = c.date_id WHERE fp.project_id = $project_id AND c.week = $week AND c.year = $year AND fp.plan > 0",
+          "refId": "A"
+        }
+      ],
+      "title": "SPI (Schedule Performance Index)",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "palette-classic"},
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "Progress (%)",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "hideFrom": {"legend": false, "tooltip": false, "viz": false},
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "scaleDistribution": {"type": "linear"},
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {"group": "A", "mode": "none"},
+            "thresholdsStyle": {"mode": "off"}
+          },
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]},
+          "unit": "percentunit"
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "Baseline Plan"},
+            "properties": [
+              {"id": "color", "value": {"fixedColor": "#1F78B4", "mode": "fixed"}},
+              {"id": "custom.lineStyle", "value": {"fill": "dash", "dash": [10, 5]}}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Recovery Plan"},
+            "properties": [
+              {"id": "color", "value": {"fixedColor": "#FF7F00", "mode": "fixed"}},
+              {"id": "custom.lineStyle", "value": {"fill": "dot", "dash": [2, 4]}}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Actual Progress"},
+            "properties": [
+              {"id": "color", "value": {"fixedColor": "#33A02C", "mode": "fixed"}},
+              {"id": "custom.lineWidth", "value": 3}
+            ]
+          }
+        ]
+      },
+      "gridPos": {"h": 14, "w": 20, "x": 4, "y": 22},
+      "id": 401,
+      "options": {
+        "legend": {"calcs": ["last", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true},
+        "tooltip": {"mode": "multi", "sort": "none"}
+      },
+      "pluginVersion": "11.6.0",
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "time_series",
+          "rawSql": "SELECT c.date AS time, 'Baseline Plan' AS metric, MAX(fp.cumulative_plan) AS value FROM epc_dw.fact_progress fp JOIN epc_dw.dim_calendar c ON fp.date_id = c.date_id WHERE fp.project_id = $project_id AND ($discipline_id = 0 OR fp.discipline_id = $discipline_id) GROUP BY c.date ORDER BY c.date",
+          "refId": "A"
+        },
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "time_series",
+          "rawSql": "SELECT c.date AS time, 'Recovery Plan' AS metric, MAX(fp.cumulative_recovery) AS value FROM epc_dw.fact_progress fp JOIN epc_dw.dim_calendar c ON fp.date_id = c.date_id WHERE fp.project_id = $project_id AND ($discipline_id = 0 OR fp.discipline_id = $discipline_id) GROUP BY c.date ORDER BY c.date",
+          "refId": "B"
+        },
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "time_series",
+          "rawSql": "SELECT c.date AS time, 'Actual Progress' AS metric, MAX(fp.cumulative_actual) AS value FROM epc_dw.fact_progress fp JOIN epc_dw.dim_calendar c ON fp.date_id = c.date_id WHERE fp.project_id = $project_id AND ($discipline_id = 0 OR fp.discipline_id = $discipline_id) GROUP BY c.date ORDER BY c.date",
+          "refId": "C"
+        }
+      ],
+      "title": "S-Curve — Baseline Plan / Recovery Plan / Actual Progress",
+      "type": "timeseries"
+    },
+
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 36},
+      "id": 500,
+      "panels": [],
+      "title": "4. SPI Trend by Discipline",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "palette-classic"},
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "SPI",
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 18,
+            "gradientMode": "opacity",
+            "hideFrom": {"legend": false, "tooltip": false, "viz": false},
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "always",
+            "spanNulls": false,
+            "stacking": {"group": "A", "mode": "none"},
+            "thresholdsStyle": {"mode": "line+area"}
+          },
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [
+            {"color": "red", "value": null},
+            {"color": "yellow", "value": 0.99},
+            {"color": "green", "value": 1}
+          ]}
+        }
+      },
+      "gridPos": {"h": 10, "w": 24, "x": 0, "y": 37},
+      "id": 501,
+      "options": {
+        "legend": {"calcs": ["last", "mean"], "displayMode": "table", "placement": "bottom", "showLegend": true},
+        "tooltip": {"mode": "multi", "sort": "none"}
+      },
+      "pluginVersion": "11.6.0",
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+          "format": "time_series",
+          "rawSql": "SELECT c.date AS time, dd.discipline_name AS metric, fp.spi AS value FROM epc_dw.fact_progress fp JOIN epc_dw.dim_calendar c ON fp.date_id = c.date_id JOIN epc_dw.dim_discipline dd ON fp.discipline_id = dd.discipline_id WHERE fp.project_id = $project_id AND ($discipline_id = 0 OR fp.discipline_id = $discipline_id) ORDER BY c.date, dd.sort_order",
+          "refId": "A"
+        }
+      ],
+      "title": "SPI Trend by Discipline",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5m",
+  "schemaVersion": 40,
+  "tags": ["epc", "progress", "s-curve", "spi"],
+  "templating": {
+    "list": [
+      {
+        "current": {"text": "1", "value": "1"},
+        "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+        "definition": "SELECT project_id, project_name || ' (' || project_code || ')' AS __text FROM epc_dw.dim_project ORDER BY project_id",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Project",
+        "multi": false,
+        "name": "project_id",
+        "options": [],
+        "query": "SELECT project_id, project_name || ' (' || project_code || ')' AS __text FROM epc_dw.dim_project ORDER BY project_id",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "query"
+      },
+      {
+        "current": {"text": "All", "value": "0"},
+        "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+        "definition": "SELECT 0 AS discipline_id, 'All Disciplines' AS discipline_name UNION ALL SELECT discipline_id, discipline_name FROM epc_dw.dim_discipline ORDER BY discipline_id",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Discipline",
+        "multi": false,
+        "name": "discipline_id",
+        "options": [],
+        "query": "SELECT 0 AS discipline_id, 'All Disciplines' AS discipline_name UNION ALL SELECT discipline_id, discipline_name FROM epc_dw.dim_discipline ORDER BY discipline_id",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "query"
+      },
+      {
+        "current": {"text": "All", "value": "0"},
+        "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+        "definition": "SELECT 0 AS month, 'All Months' AS month_name UNION ALL SELECT DISTINCT month, month_name FROM epc_dw.dim_calendar ORDER BY month",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Month",
+        "multi": false,
+        "name": "month",
+        "options": [],
+        "query": "SELECT 0 AS month, 'All Months' AS month_name UNION ALL SELECT DISTINCT month, month_name FROM epc_dw.dim_calendar ORDER BY month",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "query"
+      },
+      {
+        "current": {"text": "10", "value": "10"},
+        "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+        "definition": "SELECT DISTINCT week AS __value, week_label AS __text FROM epc_dw.dim_calendar WHERE year = $year ORDER BY week",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Week",
+        "multi": false,
+        "name": "week",
+        "options": [],
+        "query": "SELECT DISTINCT week AS __value, week_label AS __text FROM epc_dw.dim_calendar WHERE year = $year ORDER BY week",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "query"
+      },
+      {
+        "current": {"text": "2026", "value": "2026"},
+        "datasource": {"type": "postgres", "uid": "epc_postgres_dw"},
+        "definition": "SELECT DISTINCT year AS __value, year::TEXT AS __text FROM epc_dw.dim_calendar ORDER BY year DESC",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Year",
+        "multi": false,
+        "name": "year",
+        "options": [],
+        "query": "SELECT DISTINCT year AS __value, year::TEXT AS __text FROM epc_dw.dim_calendar ORDER BY year DESC",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {"from": "now-2y", "to": "now"},
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "EPC Weekly Progress & S-Curve Monitoring",
+  "uid": "epc-weekly-progress",
+  "version": 2,
+  "weekStart": "monday"
+}

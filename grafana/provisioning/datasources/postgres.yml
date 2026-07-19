@@ -1,0 +1,22 @@
+# Grafana Provisioning — PostgreSQL Datasource
+apiVersion: 1
+
+datasources:
+  - name: EPC PostgreSQL DW
+    type: postgres
+    access: proxy
+    uid: epc_postgres_dw
+    url: postgres:5432
+    database: epc_dw
+    user: etl_user
+    secureJsonData:
+      password: changeme
+    jsonData:
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+      maxOpenConns: 10
+      maxIdleConns: 5
+      connMaxLifetime: 14400
+    editable: true
+    isDefault: true

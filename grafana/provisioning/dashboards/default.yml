@@ -1,0 +1,12 @@
+# Grafana Provisioning — Dashboard Provider
+apiVersion: 1
+
+providers:
+  - name: "EPC Dashboards"
+    folder: "EPC Progress"
+    type: file
+    options:
+      path: /etc/grafana/dashboards
+    allowUiUpdates: true
+    editable: true
+    updateIntervalSeconds: 30

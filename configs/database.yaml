@@ -1,0 +1,19 @@
+# PostgreSQL Data Warehouse Configuration
+
+postgres:
+  host: ${POSTGRES_HOST:-localhost}
+  port: ${POSTGRES_PORT:-5432}
+  database: ${POSTGRES_DB:-epc_dw}
+  username: ${POSTGRES_USER:-etl_user}
+  password: ${POSTGRES_PASSWORD:-changeme}
+  schema: public
+
+  # Connection Pooling
+  pool:
+    min_size: 2
+    max_size: 10
+    timeout: 30
+
+  # Batch Insert
+  batch:
+    chunk_size: 10000
